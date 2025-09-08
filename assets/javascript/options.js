@@ -104,7 +104,7 @@ function loadStatsAndCharts() {
       history.map((visit) => extractDomain(visit.url))
     ).size;
     const dataSize = new Blob([JSON.stringify(history)]).size;
-    const sizeInMB = (dataSize / (1024 * 1024)).toFixed(2);
+    const sizeInMB = dataSize / (1024 * 1024);
     const oldestVisit =
       history.length > 0
         ? Math.min(...history.map((v) => v.timestamp))
@@ -240,15 +240,23 @@ function renderActivityByHourChart(data) {
 // Animation des compteurs
 function animateCounter(elementId, targetValue, isDecimal = false) {
   const element = document.getElementById(elementId);
+  if (!element) return;
+
+  // CORRIGÉ: S'assurer que les valeurs sont des nombres
+  const target = parseFloat(targetValue) || 0;
+  const start = parseFloat(element.textContent) || 0;
+
   const duration = 1500;
-  const startValue = 0;
-  const increment = targetValue / (duration / 16);
-  let currentValue = startValue;
+  const increment = (target - start) / (duration / 16);
+  let currentValue = start;
 
   const timer = setInterval(() => {
     currentValue += increment;
-    if (currentValue >= targetValue) {
-      currentValue = targetValue;
+    if (
+      (increment > 0 && currentValue >= target) ||
+      (increment < 0 && currentValue <= target)
+    ) {
+      currentValue = target;
       clearInterval(timer);
     }
 
