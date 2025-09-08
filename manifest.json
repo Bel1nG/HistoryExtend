@@ -1,0 +1,74 @@
+{
+  "manifest_version": 3,
+  "name": "🔒 Historique de Navigation Privée",
+  "version": "2.0.0",
+  "description": "Enregistre discrètement votre historique de navigation, même en mode privé. Interface moderne avec statistiques avancées.",
+  "author": "Gérald Croës",
+  "homepage_url": "https://github.com/votre-repo/historique-prive",
+
+  "permissions": [
+    "history",
+    "storage",
+    "tabs",
+    "contextMenus",
+    "activeTab",
+    "alarms"
+  ],
+
+  "host_permissions": ["<all_urls>"],
+
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Historique Privé - Voir vos visites",
+    "default_icon": {
+      "16": "/icons/icon16.png",
+      "24": "/icons/icon24.png"
+    }
+  },
+
+  "icons": {
+    "16": "/icons/icon16.png",
+    "24": "/icons/icon24.png"
+  },
+
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'; style-src 'self' 'unsafe-inline'"
+  },
+
+  "web_accessible_resources": [
+    {
+      "resources": ["icons/*.png"],
+      "matches": ["<all_urls>"]
+    }
+  ],
+
+  "commands": {
+    "open-popup": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+H",
+        "mac": "Command+Shift+H"
+      },
+      "description": "Ouvrir l'historique privé"
+    },
+    "clear-history": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+Delete",
+        "mac": "Command+Shift+Delete"
+      },
+      "description": "Effacer l'historique privé"
+    }
+  },
+
+  "options_page": "options.html",
+
+  "minimum_chrome_version": "88",
+
+  "offline_enabled": true,
+
+  "incognito": "spanning"
+}

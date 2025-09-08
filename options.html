@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="assets/css/option.css" />
+    <title>Paramètres - Historique Privé</title>
+    <script src="assets/javascript/chart.umd.min.js"></script>
+  </head>
+  <body>
+    <div class="container">
+      <div class="header">
+        <h1>🔒 Paramètres</h1>
+        <p>Configurez votre extension d'historique privé</p>
+      </div>
+
+      <div class="content">
+        <!-- Statistiques -->
+        <div class="section">
+          <h2>📊 Tableau de Bord</h2>
+          <p>Visualisez vos habitudes de navigation</p>
+
+          <!-- === NOUVEAU: Grille pour les cartes et les graphiques === -->
+          <div class="dashboard-grid">
+            <div class="stat-card">
+              <div class="stat-number" id="total-visits">0</div>
+              <div class="stat-label">Visites totales</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-number" id="unique-domains">0</div>
+              <div class="stat-label">Domaines uniques</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-number" id="storage-used">0</div>
+              <div class="stat-label">Mo utilisés</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-number" id="days-tracking">0</div>
+              <div class="stat-label">Jours de tracking</div>
+            </div>
+
+            <!-- Graphique 1: Top Domaines -->
+            <div class="chart-card chart-card-large">
+              <h3 class="chart-title">Top 5 des Domaines</h3>
+              <canvas id="topDomainsChart"></canvas>
+            </div>
+
+            <!-- Graphique 2: Activité par Heure -->
+            <div class="chart-card chart-card-large">
+              <h3 class="chart-title">Activité par Heure</h3>
+              <canvas id="activityByHourChart"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <!-- Paramètres de tracking -->
+        <div class="section">
+          <h2>🎯 Tracking</h2>
+          <p>Configurez comment l'extension enregistre votre navigation</p>
+
+          <div class="setting-item">
+            <div class="setting-info">
+              <div class="setting-title">Activer le tracking</div>
+              <div class="setting-description">
+                Enregistrer automatiquement les pages visitées
+              </div>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="enable-tracking" checked />
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <div class="setting-item">
+            <div class="setting-info">
+              <div class="setting-title">Suivre en mode incognito</div>
+              <div class="setting-description">
+                Enregistrer aussi les visites en navigation privée
+              </div>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="track-incognito" checked />
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <div class="setting-item">
+            <div class="setting-info">
+              <div class="setting-title">Nombre maximum d'éléments</div>
+              <div class="setting-description">
+                Limite du nombre de visites à conserver
+              </div>
+            </div>
+            <input
+              type="number"
+              class="number-input"
+              id="max-items"
+              value="1000"
+              min="100"
+              max="10000"
+              step="100"
+            />
+          </div>
+        </div>
+
+        <!-- Paramètres de nettoyage -->
+        <div class="section">
+          <h2>🧹 Nettoyage automatique</h2>
+          <p>Gérez la suppression automatique des anciennes données</p>
+
+          <div class="setting-item">
+            <div class="setting-info">
+              <div class="setting-title">Nettoyage automatique</div>
+              <div class="setting-description">
+                Supprimer automatiquement les visites anciennes
+              </div>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="auto-cleanup" checked />
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <div class="setting-item">
+            <div class="setting-info">
+              <div class="setting-title">Âge limite (jours)</div>
+              <div class="setting-description">
+                Supprimer les visites plus anciennes que ce nombre de jours
+              </div>
+            </div>
+            <input
+              type="number"
+              class="number-input"
+              id="cleanup-days"
+              value="30"
+              min="1"
+              max="365"
+            />
+          </div>
+        </div>
+
+        <!-- Actions -->
+        <div class="section">
+          <h2>⚡ Actions</h2>
+          <p>Gérez vos données d'historique</p>
+
+          <div class="actions">
+            <button class="btn btn-secondary" id="export-btn">
+              📥 Exporter l'historique
+            </button>
+            <button class="btn btn-primary" id="backup-btn">
+              💾 Créer une sauvegarde
+            </button>
+            <!-- === NOUVEAU BOUTON AJOUTÉ ICI === -->
+            <button
+              class="btn btn-primary"
+              id="import-btn"
+              style="background: linear-gradient(135deg, #56ab2f, #a8e063)"
+            >
+              📤 Importer une sauvegarde
+            </button>
+            <button class="btn btn-danger" id="clear-btn">
+              🗑️ Effacer tout l'historique
+            </button>
+          </div>
+          <input
+            type="file"
+            id="import-file-input"
+            accept=".json"
+            style="display: none"
+          />
+        </div>
+      </div>
+
+      <div class="footer">
+        <p>
+          🔒 Historique Privé v2.0.0 - Vos données restent locales et sécurisées
+        </p>
+      </div>
+    </div>
+
+    <script src="assets/javascript/options.js"></script>
+  </body>
+</html>

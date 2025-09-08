@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="assets/css//popup.css" />
+    <title>Historique de Navigation Privée</title>
+  </head>
+  <body>
+    <div class="header">
+      <h1>🔒 Historique Privé</h1>
+      <div class="subtitle">Navigation sécurisée et traçable</div>
+    </div>
+
+    <div class="stats-bar">
+      <div class="stat-item">
+        <div class="stat-number" id="total-visits">0</div>
+        <div class="stat-label">Visites</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number" id="unique-domains">0</div>
+        <div class="stat-label">Domaines</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number" id="today-visits">0</div>
+        <div class="stat-label">Aujourd'hui</div>
+      </div>
+    </div>
+
+    <div class="controls">
+      <button class="btn btn-clear" id="clear-btn">Effacer</button>
+      <button class="btn btn-export" id="export-btn">Exporter</button>
+    </div>
+
+    <div class="search-container">
+      <input
+        type="search"
+        id="search-box"
+        placeholder="Rechercher par titre ou URL..."
+      />
+    </div>
+
+    <div id="history">
+      <div class="loading">
+        <div class="spinner"></div>
+        Chargement de l'historique...
+      </div>
+    </div>
+
+    <script src="assets/javascript/popup.js"></script>
+  </body>
+</html>
